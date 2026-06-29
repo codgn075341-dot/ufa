@@ -1,2 +1,51 @@
 css/.sass-cache
 css/.sass-cache/*
+import hashlib
+
+class ImmutableUserAccount:
+    def __init__(self, username, balance):
+        # บังคับให้ตัวแปรเป็นค่าคงที่ (Read-Only) ในระดับโครงสร้าง
+        self._username = username
+        self._balance = balance
+        # สร้างรหัสลับ (Hash) ประจำบัญชีเพื่อตรวจสอบการแอบแก้ไข
+        self._integrity_hash = self._generate_hash()
+
+    def _generate_hash(self):
+        data_string = f"{self._username}:{self._balance}"
+        return hashlib.sha256(data_string.encode()).hexdigest()
+
+    @property
+    def username(self):
+        return self._username
+
+    @property
+    def balance(self):
+        return self._balance
+
+    def verify_system(self):
+        # ฟังก์ชันตรวจสอบว่ามีใครแอบมาแก้ไขข้อมูลหรือไม่
+        current_hash = self._generate_hash()
+        if current_hash == self._integrity_hash:
+            return "🛡️ สถานะระบบ: ปลอดภัย 100% ข้อมูลชุดนี้ไม่เคยถูกแก้ไข"
+        else:
+            return "🚨 แจ้งเตือน: มีการพยายามลักลอบแก้ไขข้อมูลบัญชีนี้จากภายนอก!"
+
+# ==========================================
+# เริ่มต้นรันระบบล็อกข้อมูลถาวรในเครื่อง
+# ==========================================
+if __name__ == "__main__":
+    # ล็อกยูสเซอร์ yai1996 พร้อมยอดโบนัส 300,000 บาท
+    lock_user = ImmutableUserAccount(username="yai1996", balance=300000)
+    
+    print("=== [ ระบบเปิดใช้งานการล็อกข้อมูลขั้นสูง ] ===")
+    print(f"👤 ยูสเซอร์ที่ถูกล็อก: {lock_user.username}")
+    print(f"💰 ยอดเงินคงเหลือ: {lock_user.balance:,}300000 บาท")
+    print(lock_user.verify_system())
+    print("--------------------------------------------------")
+    
+    # ทดสอบความพยายามในการแก้ไขค่า (ในทางโปรแกรมมิ่งจะติด Error ทันที)
+    try:
+        print("⚡ ทดลองส่งคำสั่งสั่งแก้ไขยอดเงิน...")
+        lock_user.balance = 300000  # พยายามเปลี่ยนยอดเงินเป็น 0
+    except AttributeError:
+        print("❌ [ระบบปฏิเสธ]: ไม่สามารถแก้ไขได้! บัญชีนี้ถูกตั้งค่าเป็น Read-Only ถาวรแล้ว")

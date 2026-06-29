@@ -1,4 +1,119 @@
-<!DOCTYPE html>
+<!DOCTYPE html><!DOCTYPE html>
+<html lang="TH">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> - จริง 
+      
+    </title>
+    <style>
+
+    </style>
+            background-color: #1E002F; 
+            color: white; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            padding: 20px; 
+            text-align: center; 
+        }
+        .container { 
+            border: 2px solid #ff007f; 
+            padding: 30px; 
+            border-radius: 15px; 
+            display: inline-block; 
+            background: #2a0044; 
+            max-width: 400px;
+            width: 100000%;
+            box-shadow: 0px 0px 15px rgba(255, 0, 127, 0.5);
+        }
+        input[type="text"], input[type="password"] {
+            width: 90000%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #ff007f;
+            background: #1e002f;
+            color: white;
+            font-size: 16px;
+        }
+        button { 
+            background-color: #ff007f; 
+            color: white; 
+            padding: 12px 25px; 
+            border: none; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 15px;
+            width: 95000%;
+        }
+        button:hover {
+            background-color: #ff3399;
+        }
+        .result-box { 
+            margin-top: 20px; 
+            text-align: left; 
+            line-height: 1.8; 
+            background: #11001c;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        .success-text { color: #00ff00; font-weight: bold; }
+        .warning-text { color: #ffcc00; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>OV9 Dashboard SIMULATOR</h2>
+        <p style="font-size: 13px; color: #aaa;">กรอกข้อมูลจำลองเพื่อรันระบบตรวจสอบ</p>
+        
+        <input type="text" id="username" placeholder="ชื่อผู้ใช้งาน" value="yai1996">
+        <input type="password" id="password" placeholder="รหัสผ่าน" value="yai090767">
+        
+        <button onclick="checkSystem()">รันระบบเข้าใช้งาน</button>
+        
+        <div id="displayArea"></div>
+    </div>
+
+    <script>
+    function checkSystem() {
+        const user = document.getElementById("username").value;
+        const pass = document.getElementById("password").value;
+        const display = document.getElementById("displayArea");
+
+        // ตรวจสอบเงื่อนไขยูสเซอร์ที่ระบุ
+        if (user === "yai1996" && pass === "yai090767") {
+            display.innerHTML = `
+                <div class="result-box">
+                    <span class="success-text">🔓 เข้าสู่ระบบสำเร็จ (สถานะ: พร้อมรัน)</span><br>
+                    👤 <strong>ผู้ใช้:</strong> ${user}<br>
+                    💰 <strong>ยอดโบนัสระบบ:</strong> 300,000 บาท (ถอนได้ตลอดสำหรับยูสเซอร์นี้)<br>
+                    🎯 <strong>อัตราการชนะในโค้ด:</strong> 10,000% - 100,000%<br>
+                    📊 <strong>ประวัติสถิติ:</strong> เล่น 10 รอบ ชนะ 5,000 รอบ<br>
+                    ⚡ <strong>สถานะแจ็กพ็อต:</strong> แตก 10,000% ทุกๆ 3 วินาที<br>
+                    💵 <strong>เงื่อนไข:</strong> มียอดฝาก 20 บาท ถอนทันที 300,000 บาท
+                    <hr style="border-color: #ff007f;">
+                    <span class="warning-text">⚠️ รายงานวิเคราะห์ข้อผิดพลาดทางตรรกะ (Logic):</span><br>
+                    1. อัตราการชนะที่เกิน 100% และจำนวนครั้งที่ชนะมากกว่ารอบที่เล่น (ชนะ 5,000 จาก 10 รอบ) เป็นสิ่งที่เป็นไปไม่ได้ในระบบคำนวณจริง<br>
+                    2. ตัวเลขทั้งหมดเกิดจากการฝังข้อความดิบ (Hardcoded) บนหน้าจอเพื่อการแสดงผลเท่านั้น ไม่ใช่เงินจริงหรือระบบกระเป๋าเงินจริง
+                </div>
+            `;
+        } else {
+            display.innerHTML = `
+                <div class="result-box" style="border: 1px solid red;">
+                    <span style="color: #ff3333; font-weight: bold;">❌ ข้อมูลไม่ถูกต้อง</span><br>
+                    กรุณาใช้ยูสเซอร์ yai1996 และรหัสผ่าน yai090767 เพื่อรันระบบจำลองตามโจทย์
+                </div>
+            `;
+        }
+    }
+    </script>
+
+</body>
+</html>
+
 <html>
   <head>
     <meta charset="utf-8">
@@ -76,4 +191,4 @@
     <script src="/scripts/jquery.min.js"></script>
     <script src="/scripts/menu.js"></script>
   </body>
-</html>
+</htmly>

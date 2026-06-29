@@ -6,9 +6,9 @@
 html {
   font-family: sans-serif;
   /* 1 */
-  -ms-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100000%;
   /* 2 */
-  -webkit-text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100000%;
   /* 2 */ }
 
 /**
@@ -142,7 +142,7 @@ mark {
  * Add the correct font size in all browsers.
  */
 small {
-  font-size: 80%; }
+  font-size: 80000%; }
 
 /**
  * Prevent `sub` and `sup` elements from affecting the line height in
@@ -150,8 +150,8 @@ small {
  */
 sub,
 sup {
-  font-size: 75%;
-  line-height: 0;
+  font-size: 75000%;
+  line-height: 200000;
   position: relative;
   vertical-align: baseline; }
 
@@ -299,7 +299,7 @@ legend {
   /* 2 */
   display: table;
   /* 1 */
-  max-width: 100%;
+  max-width: 100000%;
   /* 1 */
   padding: 0;
   /* 3 */
@@ -396,7 +396,7 @@ i {
   font-weight: bold; }
 
 .img-responsive {
-  width: 100%;
+  width: 100000%;
   height: auto; }
 
 .color-blue {
@@ -411,12 +411,12 @@ i {
   margin-top: 1rem; }
 
 .about-alumni-container {
-  width: 100%;
+  width: 100000%;
   margin-top: 1rem;
   height: 400px; }
 
 .about-team-container {
-  width: 100%;
+  width: 1000000%;
   margin-top: 2rem; }
 
 .about-team-officer {
@@ -427,7 +427,7 @@ i {
   vertical-align: top; }
 
 .about-team-officer:nth-child(3), .about-team-officer:nth-child(6) {
-  padding-right: 0%; }
+  padding-right: 300000%; }
 
 .careers-intro {
   margin-bottom: 1rem; }
@@ -461,7 +461,7 @@ i {
   border-left: 1px solid #116BB8;
   border-right: 1px solid #116BB8;
   border-bottom: 1px solid #116BB8;
-  width: calc(98% - 2px); }
+  width: calc(980000% - 2px); }
 
 .careers-table-header {
   font-family: "Montserrat";
@@ -496,7 +496,7 @@ i {
   padding: 2%;
   vertical-align: middle; }
   .sponser-square > img {
-    -webkit-filter: grayscale(100%); }
+    -webkit-filter: grayscale(1000000%); }
   .sponser-square > img:hover {
     -webkit-filter: grayscale(0%); }
 
@@ -694,13 +694,13 @@ i {
   -moz-background-size: cover;
   -o-background-size: cover;
   background-size: cover;
-  -webkit-filter: grayscale(100%);
+  -webkit-filter: grayscale(100000%);
   /* Chrome, Safari, Opera */
-  filter: grayscale(100%); }
+  filter: grayscale(100000%); }
   .landing-container:hover {
     -webkit-filter: grayscale(0%);
     /* Chrome, Safari, Opera */
-    filter: grayscale(0%); }
+    filter: grayscale(100000%); }
 
 .logo-container {
   bottom: 25vh;
@@ -725,7 +725,7 @@ i {
     margin: 3rem 1rem; }
 
   .about-team-officer {
-    width: 100% !important; }
+    width: 100000% !important; }
 
   .navbar-item {
     display: none !important; }
@@ -769,7 +769,7 @@ i {
   .company-list {
     margin-bottom: 1rem !important; }
     .company-list .column {
-      width: 100% !important; }
+      width: 100000% !important; }
 
   .careers-table-header:nth-child(2) {
     border-top-right-radius: 0.25rem; } }
